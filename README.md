@@ -1,156 +1,140 @@
-# 🧪 Prueba Técnica – Evaluación de Empleabilidad  
-**Stack:** TypeScript + Next.js 15  
-**API:** Rick and Morty (https://rickandmortyapi.com)  
-**Modalidad:** Individual  
-**Duración sugerida:** 6 a 8 horas  
+# Employability Test TypeScript
+
+## Technical Assessment Project with Next.js and TypeScript
 
 ---
 
-## 📌 Contexto
+## Project Summary
 
-Has sido incorporado/a a un equipo de desarrollo que mantiene una aplicación web construida con **Next.js 15 y TypeScript**.  
-La aplicación consume datos públicos de la **API de Rick and Morty** para mostrar información de personajes.
+This document details the analysis, refactoring, and improvements made to the Employability-Test-Ts project, a Next.js application with TypeScript that consumes the Rick and Morty API. The original project presented multiple architecture, typing, and best practices issues that were systematically identified and corrected.
 
-El proyecto **funciona de forma parcial**, pero presenta múltiples problemas reales que suelen encontrarse en proyectos existentes:
+### Main Changes Implemented
 
-- Errores de lógica
-- Tipado deficiente o inexistente
-- Mala organización de carpetas
-- Mezcla de responsabilidades
-- Uso incorrecto de datos de la API
-- Falta de manejo de estados (loading / error)
-
-Este ejercicio **NO consiste en crear una app desde cero**, sino en **analizar, corregir y mejorar código existente**, tal como ocurre en un entorno laboral real.
+- Updated Next.js from version 15.0.0 to 16.1.1
+- Installed and configured Tailwind CSS and styled-components
+- Complete restructuring of folders and files
+- Implementation of strong typing with TypeScript
+- Correction of logic and syntax errors
+- Improved state and error handling
 
 ---
 
-## 🎯 Objetivo del Ejercicio
+## Identified Problems
 
-Evaluar tu capacidad para:
+### General Configuration
 
-- Leer y comprender código ajeno
-- Identificar errores reales
-- Tomar decisiones técnicas justificadas
-- Refactorizar con criterio profesional
-- Usar TypeScript correctamente
-- Organizar un proyecto Next.js de forma mantenible
+| Problem              | Description                                   |
+| -------------------- | --------------------------------------------- |
+| Outdated version     | Next.js 15.0.0 with known vulnerabilities     |
+| Inoperative command  | npm run dev did not work correctly            |
+| Incorrect structure  | Home) folder without correct parentheses      |
+| Missing dependencies | Tailwind CSS not installed in devDependencies |
 
----
+### Problems by Section
 
-## 🛠️ Tu Tarea
+#### App - Main Pages
 
-Debes trabajar sobre este repositorio y:
+**Home (page.tsx)**
 
-### 1️⃣ Análisis
-- Revisar el proyecto existente
-- Identificar problemas de:
-  - Lógica
-  - Tipado
-  - Arquitectura
-  - Buenas prácticas
+- Use of any in useState eliminating TypeScript benefits
+- Direct fetch in useEffect instead of using services
+- Incorrect Card component import
+- Use of img instead of next/image
+- key={index} as identifier (bad practice)
+- Incorrect data (char.description does not exist in the API)
 
-### 2️⃣ Corrección y Refactorización
-- Corregir errores de ejecución y renderizado
-- Refactorizar el código para mejorar:
-  - Legibilidad
-  - Mantenibilidad
-  - Separación de responsabilidades
+**Layout (page.tsx)**
 
-### 3️⃣ TypeScript
-- Eliminar el uso innecesario de `any`
-- Definir interfaces o tipos para:
-  - Respuestas de la API
-  - Props de componentes
-  - Funciones y helpers
-- Garantizar que el proyecto compile **sin errores de TypeScript**
+- html tag incorrectly placed inside the return
+- Lack of typing in props
+- Metadata not imported correctly
 
-### 4️⃣ Consumo de API
-- Consumir la API de Rick and Morty de forma correcta
-- Centralizar el consumo en un servicio
-- Manejar adecuadamente:
-  - Estados de carga
-  - Errores
-  - Datos vacíos
+**Dashboard (page.tsx)**
 
----
+- Incorrect use of any in useState
+- Two useEffects disordered and poorly implemented
+- Incorrect HTML hierarchy (H6 where H1/H2 should be)
+- Non-existent CSS class: className="form-control"
+- Mixed languages (English and Spanish)
+- Incorrect use of span tag
+- DashboardPage component exported but never imported
+- Unnecessary divs in the structure
 
-## 🌐 Alcance Funcional Mínimo
+**Login (page.tsx)**
 
-La aplicación debe, como mínimo:
+- Use of null where undefined should be used
+- handleSubmit without functional redirection
+- Incorrectly duplicated || operator
+- console.log in production code
+- Incorrect error handling
+- e.target.name instead of e.target.value in handleChange
+- No navigation to register or dashboard
 
-- Mostrar una lista de personajes
-- Renderizar por personaje:
-  - Nombre
-  - Imagen
-  - Especie
-  - Estado
-- Funcionar sin errores de consola
-- Compilar correctamente con TypeScript
+**Register (page.tsx)**
 
-> 🔹 La navegación a detalle de personaje es **opcional**, pero será valorada positivamente.
+- Same errors as Login
+- No redirection to login
+- Information not sent to any endpoint
 
----
+#### App - Components
 
-## 📂 Reglas Importantes
+**Avatar**
 
-### 🚫 NO está permitido
-- Reescribir el proyecto desde cero
-- Eliminar funcionalidades existentes sin justificación
-- Ignorar TypeScript o desactivar validaciones
-- Dejar errores o warnings de compilación
-- Copiar soluciones externas sin comprenderlas
+- Poorly implemented arrow function
+- Illogical use of uppercase
+- Style inconsistency (Tailwind vs inline)
+- No use of next/image
+- Incorrect width and height in styles
 
-### ✅ SÍ está permitido
-- Reorganizar carpetas
-- Crear nuevos archivos (services, types, components, etc.)
-- Mejorar la estructura del proyecto
-- Agregar manejo de errores y estados
-- Tomar decisiones técnicas propias (siempre que estén justificadas)
+**Card**
 
----
+- Incorrect import of styled-components
+- Optional onClick with logic error
+- Code errors before return
+- Missing "use client" directive (written as "use cleint")
 
-## 📦 Entregables
+**Sidebar**
 
-Debes entregar:
+- key={index} instead of unique ID
+- No real navigation (missing links)
+- Styles with height: 100vh (better practice: min-height)
 
-### 1️⃣ Código
-- Repositorio con el proyecto corregido y refactorizado
-- El proyecto debe:
-  - Ejecutar correctamente
-  - Compilar sin errores
-  - Mantener una estructura clara
+# Future Improvement Proposals
 
-### 2️⃣ README (obligatorio)
-Agrega o completa este README con una sección donde expliques:
+## High Priority
 
-- Principales problemas encontrados
-- Decisiones técnicas tomadas
-- Qué mejorarías si tuvieras más tiempo
-- Dificultades enfrentadas (si las hubo)
+1. Reusable UI Components
 
----
+Create LoadingState, ErrorState, and EmptyState components for professional and consistent visual feedback.
 
-## 🧠 Criterios de Evaluación
+Medium Priority 2. Custom Hook for Fetching
 
-Serás evaluado/a en aspectos como:
+Create useCharacters hook with centralized fetching logic returning characters, loading, error, and refetch for reusability across multiple pages.
 
-- Comprensión del código existente
-- Uso correcto de TypeScript
-- Arquitectura del proyecto
-- Manejo de lógica y estados
-- Calidad y claridad del código
-- Mentalidad profesional y comunicación técnica
+3. Pagination
 
-> ⚠️ No se evalúa “qué tan bonito se ve”, sino **qué tan mantenible y profesional es el código**.
+Implement page state and pass it to getCharacters for better performance with large datasets.
 
----
+4. Skeleton Loading
 
-## 💬 Nota Final
+Implement CharacterCardSkeleton for better speed perception during loading.
 
-Este ejercicio simula una situación real de trabajo.  
-No se espera perfección, sino **criterio, claridad y capacidad de mejora**.
+Low Priority 5. Cache with React Query
 
-Piensa siempre:
-> *“¿Cómo dejaría este proyecto para que otro desarrollador pueda continuarlo sin problemas?”*
+Implement useQuery from tanstack/react-query for automatic cache and intelligent refetch.
 
-Éxitos 🚀
+6. Filters and Search
+
+Add searchTerm and selectedStatus parameters to getCharacters for better user experience.
+
+Change Verification
+Successful build: npm run build executed without errors
+Maintained functionality: All original features work
+Compatibility: No breaking changes in existing API
+Documentation: Inline comments added for maintainability
+Tools Used
+TypeScript - Static typing
+Next.js 16.1.1 - React Framework
+Tailwind CSS - CSS utilities
+styled-components - CSS-in-JS (in Card.tsx)
+ESLint - Code linting

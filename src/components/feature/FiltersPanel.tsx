@@ -12,25 +12,30 @@ export default function FiltersPanel({
   onStatusChange,
 }: FiltersPanelProps) {
   return (
-    <div className="p-3 bg-light rounded mb-4">
-      <div className="row g-2">
-        <div className="col-md-6">
+    // Updated: bg-light → bg-gray-100, using Tailwind grid instead of Bootstrap
+    <div className="p-4 bg-gray-100 rounded-lg mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Search input */}
+        <div>
+          {/* Updated: form-control → Tailwind classes */}
           <input
             type="text"
-            className="form-control"
-            placeholder="Buscar personaje..."
+            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Search for character..."
             value={search}
             onChange={e => onSearchChange(e.target.value)}
           />
         </div>
 
-        <div className="col-md-6">
+        {/* Status select */}
+        <div>
+          {/* Updated: form-select → Tailwind classes */}
           <select
-            className="form-select"
+            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
             value={status}
             onChange={e => onStatusChange(e.target.value)}
           >
-            <option value="all">Todos</option>
+            <option value="all">All</option>
             <option value="Alive">Alive</option>
             <option value="Dead">Dead</option>
             <option value="unknown">Unknown</option>
