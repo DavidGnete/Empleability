@@ -25,3 +25,11 @@ export interface Stats {
   unknown: number;
 }
 
+
+export interface CharacterCardProps {
+  name: string;
+  status: string;
+  species: string;
+  image: string;
+  onClick?: () => void;
+}

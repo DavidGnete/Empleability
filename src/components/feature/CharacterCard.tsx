@@ -1,11 +1,6 @@
 // Complete props interface with all necessary fields
-interface CharacterCardProps {
-  name: string;
-  status: string;
-  species: string;
-  image: string;
-  onClick?: () => void;
-}
+import { CharacterCardProps } from "@/types";
+
 
 export default function CharacterCard({ 
   name, 
